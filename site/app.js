@@ -215,9 +215,6 @@
   // The first button on the page starts the full trace
   document.querySelector('.hero a[href="#trace"]').addEventListener('click', () => setTimeout(() => ask(askers[3]), 700));
 
-  // Phones start with the shared responsibilities folded away
-  if ($('duties') && matchMedia('(max-width:620px)').matches) $('duties').open = false;
-
   // Phone menu: close it after choosing a section
   const nav = $('nav');
   nav.addEventListener('click', ev => {
