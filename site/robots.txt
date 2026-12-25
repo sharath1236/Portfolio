@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://sharath1236.github.io/workSite/sitemap.xml
+Sitemap: https://sharath1236.github.io/Portfolio/sitemap.xml
