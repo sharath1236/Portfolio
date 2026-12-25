@@ -160,6 +160,23 @@
   ask(askers[0]);
   asks.querySelector('.answer').setAttribute('role', 'status');
 
+  // Design approach: one question open, its part of the drawing lit
+  const qs = [...document.querySelectorAll('.qs button')], parts = [...document.querySelectorAll('.plan .part')];
+  const settle = b => {
+    for (const q of qs) {
+      q.setAttribute('aria-expanded', q === b);
+      $('qa' + q.dataset.part).classList.toggle('shut', q !== b);
+    }
+    for (const p of parts) p.classList.toggle('lit', p.dataset.part === b.dataset.part);
+  };
+  for (const q of qs) {
+    q.disabled = false;
+    q.setAttribute('aria-controls', 'qa' + q.dataset.part);
+    q.addEventListener('click', () => settle(q));
+  }
+  $('q-how').hidden = false;
+  settle(qs[1]);
+
   // Career filter
   const filter = $('filter'), chips = [...filter.querySelectorAll('button')];
   const roles = [...document.querySelectorAll('.roles li')], strip = [...document.querySelectorAll('.strip i')];
