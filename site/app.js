@@ -160,23 +160,6 @@
   ask(askers[0]);
   asks.querySelector('.answer').setAttribute('role', 'status');
 
-  // Design approach: one question open, its part of the drawing lit
-  const qs = [...document.querySelectorAll('.qs button')], parts = [...document.querySelectorAll('.plan .part')];
-  const settle = b => {
-    for (const q of qs) {
-      q.setAttribute('aria-expanded', q === b);
-      $('qa' + q.dataset.part).classList.toggle('shut', q !== b);
-    }
-    for (const p of parts) p.classList.toggle('lit', p.dataset.part === b.dataset.part);
-  };
-  for (const q of qs) {
-    q.disabled = false;
-    q.setAttribute('aria-controls', 'qa' + q.dataset.part);
-    q.addEventListener('click', () => settle(q));
-  }
-  $('q-how').hidden = false;
-  settle(qs[1]);
-
   // Career filter
   const filter = $('filter'), chips = [...filter.querySelectorAll('button')];
   const roles = [...document.querySelectorAll('.roles li')], strip = [...document.querySelectorAll('.strip i')];
@@ -204,16 +187,6 @@
     // The filter changes the page height, so scroll again once it has settled
     setTimeout(() => { filter.scrollIntoView(); chips[a.dataset.chip].focus({ preventScroll: true }); }, 60);
   });
-
-  // Hero: run the three jobs again
-  const runs = document.querySelector('.scale').getAnimations?.({ subtree: true }) ?? [];
-  if (runs.length) {
-    $('again').hidden = false;
-    $('again').addEventListener('click', () => { for (const a of runs) { a.cancel(); a.play(); } });
-  }
-
-  // The first button on the page starts the full trace
-  document.querySelector('.hero a[href="#trace"]').addEventListener('click', () => setTimeout(() => ask(askers[3]), 700));
 
   // Phone menu: close it after choosing a section
   const nav = $('nav');
